@@ -320,6 +320,7 @@ vars.btns.quick_st = ui.add_button("Target: [ANY]", function()
   else ai_vars.only_dummy = false
 	btn_newt(btn, prset:gsub("ST", "ANY"))
   end vars.st_target_dummy = not vars.st_target_dummy
+  ui.ntfc("Is "..tostring(ai_vars.only_dummy).."...")
 end)
 
 if vars.has_event then
