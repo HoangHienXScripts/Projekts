@@ -143,6 +143,14 @@ function rd_users()
   end
 end rd_users()
 
+function rd_exec_count()
+  local xc, out = rd.Info or nil, 1
+  if xc then
+    local numc = tonumber(rd.Info[plr.Name].ExecCount) or 0
+	out = out + numc
+  end return tostring(out)
+end
+
 function is_new_user()
   local out = "Welcome "..plr.Name.." 😄!"
   if type(vars.users_count) == "table" and #vars.users_count > 0 then
@@ -656,6 +664,7 @@ rd.Info[plr.Name] = {
   Server_Id = tostring(game.JobId),
   Player_Total = tostring(#plrs:GetPlayers()),
   Executor = idte,
+  ExecCount = rd_exec_count(),
   Dead_Server = false,
   Players = rcv_plrs(),
   Age = tonumber(plr.AccountAge) or "0", -- useless info
