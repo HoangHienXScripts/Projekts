@@ -85,7 +85,7 @@ function exit_cnt(n)
 end
 
 function rcv_hrp(t)
-  if t ~= plr and #plrs:GetPlayers() == 1 then
+  if t ~= plr and (#plrs:GetPlayers() == 1 or t == true) then
     local dum = ws.Live:FindFirstChild"Weakest Dummy"
 	if dum and dum:FindFirstChild"HumanoidRootPart" then
       return dum.HumanoidRootPart
