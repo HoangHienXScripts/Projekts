@@ -96,11 +96,14 @@ function _find_plr()
         end
       end
     end
-  end if not vars.only_dummy and not _has_dc(t.n) and t.r ~= nil or t.n ~= nil then return t.n
-  else
-    if ws.Live:FindFirstChild("Weakest Dummy") then return ws.Live["Weakest Dummy"]
-    else return plr
+  end if not _has_dc(t.n) and t.r ~= nil or t.n ~= nil then
+    if not vars.only_dummy then
+      return t.n
+    else
+      if ws.Live:FindFirstChild("Weakest Dummy") then return ws.Live["Weakest Dummy"] else return plr end
     end
+  else
+    if ws.Live:FindFirstChild("Weakest Dummy") then return ws.Live["Weakest Dummy"] else return plr end
   end
 end
 
