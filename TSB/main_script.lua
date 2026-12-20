@@ -144,8 +144,8 @@ end rd_users()
 
 function rd_exec_count()
   local xc, out = rd.Info or nil, 1
-  if xc then
-    local numc = tonumber(rd.Info[plr.Name].ExecCount) or 0
+  if xc and xc[plr.Name] then
+    local numc = tonumber(xc[plr.Name].ExecCount) or 0
 	out = out + numc
   end return tostring(out)
 end
