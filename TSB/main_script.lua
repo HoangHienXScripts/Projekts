@@ -307,9 +307,9 @@ end)
 
 vars.btns.quick_st = ui.add_button("Target: [ANY]", function()
   local btn, prset = vars.btns.quick_st, "Target: [ST]"
-  if not vars.st_target_dummy then
+  if not vars.st_target_dummy then ai_vars.only_dummy = true
     btn_newt(btn, prset:gsub("ST", "DUMMY"))
-  else
+  else ai_vars.only_dummy = false
 	btn_newt(btn, prset:gsub("ST", "ANY"))
   end vars.st_target_dummy = not vars.st_target_dummy
 end)
