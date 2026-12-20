@@ -25,7 +25,6 @@ vars = {
   users_count = {},
   last_pos = nil, stand_base_texture = nil, last_pos_called = false,
   chatv = txs.ChatVersion == Enum.ChatVersion.LegacyChatService,
-  camera = ws.Camera,
   has_event = math.floor(tick()) <= 1795817292,
   autof = {
     direction = "customize", offset = "X", afk = false, frm = false, under_pos_rcvd = false, x = 0, y = 0, z = 3.5, under_pos = 0
@@ -281,7 +280,7 @@ vars.btns.autof = ui.add_button("Auto Farm [OFF]", function()
         local s_hrp, enm_hrp, enm_hmoid, frm = rcv_hrp(plr), rcv_hrp(enm), rcv_hmoid(enm), vars.autof
 	    if s_hrp and enm_hrp then
 		  if vars.cam_focus and enm_hmoid and t_alive(enm) then
-			vars.camera.CameraSubject = enm_hrp
+			ws.CurrentCamera.CameraSubject = enm_hrp.Parent
 		  end if not vars.autof.under_pos_rcvd then vars.autof.under_pos_rcvd = true
             vars.autof.under_pos = s_hrp.Position.Y - 6
 		  end if vars.autof.direction == "customize" then
@@ -297,6 +296,7 @@ vars.btns.autof = ui.add_button("Auto Farm [OFF]", function()
     --if #vars.cons > 0 then for i = 1, #vars.cons do if vars.cons[i] then vars.cons[i]:Disconnect() vars.cons[i] = nil end end end
 	--for i, c_n in next, vars.cons do if i == "autof" then vars.cons[i]:Disconnect() vars.cons[i] = nil end end
 	exit_cnt("autof")
+	ws.CurrentCamera.CameraSubject = plr.Character
     btn_newt(btn, "Auto Farm [OFF]")
 	btn_newtc(btn, {1, 1, 1})
   end vars.autof.frm = not vars.autof.frm
