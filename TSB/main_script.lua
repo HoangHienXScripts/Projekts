@@ -302,27 +302,6 @@ vars.btns.autof = ui.add_button("Auto Farm [OFF]", function()
   end vars.autof.frm = not vars.autof.frm
 end)
 
-vars.btns.esp = ui.add_button("Esp [OFF]", function()
-  local btn = vars.btns.esp
-  if not vars.esp_enabled then vsn.esp("enable")
-    btn_newt(btn, "Esp [ON]")
-	btn_newtc(btn, {0, 1, 0})
-  else vsn.esp("disable")
-    btn_newt(btn, "Esp [OFF]")
-	btn_newtc(btn, {1, 1, 1})
-  end vars.esp_enabled = not vars.esp_enabled
-end)
-
-vars.btns.quick_st = ui.add_button("Target: [ANY]", function()
-  local btn, prset = vars.btns.quick_st, "Target: [ST]"
-  if not vars.st_target_dummy then ai_vars.only_dummy = true
-    btn_newt(btn, prset:gsub("ST", "DUMMY"))
-  else ai_vars.only_dummy = false
-	btn_newt(btn, prset:gsub("ST", "ANY"))
-  end vars.st_target_dummy = not vars.st_target_dummy
-  ui.ntfc("Debug: ["..tostring(ai_vars.only_dummy).."]")
-end)
-
 if vars.has_event then
   vars.at_frm_candies = false
   vars.btns.auto_candies = ui.add_button("🎃 Auto Candies [OFF] 🎃", function()
@@ -500,6 +479,27 @@ vars.btns.cam_focus_target = ui.add_button("View-Target: [OFF]", function()
 	btn_newt(btn, "View-Target: [OFF]")
 	btn_newtc(btn, {1, 1, 1})
   end vars.cam_focus = not vars.cam_focus
+end)
+
+vars.btns.esp = ui.add_button("Esp [OFF]", function()
+  local btn = vars.btns.esp
+  if not vars.esp_enabled then vsn.esp("enable")
+    btn_newt(btn, "Esp [ON]")
+	btn_newtc(btn, {0, 1, 0})
+  else vsn.esp("disable")
+    btn_newt(btn, "Esp [OFF]")
+	btn_newtc(btn, {1, 1, 1})
+  end vars.esp_enabled = not vars.esp_enabled
+end)
+
+vars.btns.quick_st = ui.add_button("Target: [ANY]", function()
+  local btn, prset = vars.btns.quick_st, "Target: [ST]"
+  if not vars.st_target_dummy then ai_vars.only_dummy = true
+    btn_newt(btn, prset:gsub("ST", "DUMMY"))
+  else ai_vars.only_dummy = false
+	btn_newt(btn, prset:gsub("ST", "ANY"))
+  end vars.st_target_dummy = not vars.st_target_dummy
+  ui.ntfc("Debug: ["..tostring(ai_vars.only_dummy).."]")
 end)
 
 vars.ai_speed_modified = "Normal"
