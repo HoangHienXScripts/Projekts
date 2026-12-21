@@ -647,6 +647,13 @@ vars.btns.spawn_model = ui.add_button("Summon Owner", function()
   end
 end)
 
+vars.btns.intro_music = ui.add_button("Replay Intro-Music", function()
+  local intro_sound = ui.rcv_asset("ado", "Appearance_Bgm")
+  if intro_sound then
+    intro_sound:Play()
+  end
+end)
+
 vars.btns.web_page = ui.add_button("Future Projekts", function()
   local btn = vars.btns.web_page
   if not vars.copied.page then vars.copied.page = true
