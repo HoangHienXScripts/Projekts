@@ -182,6 +182,19 @@ function format_time(s, nd, nh, nm, ns)
   end
 end
 
+function color_based_on(val) val = val or 0
+  local out = {255, 255, 255}
+  if val > 0 and val <= 0.25 then
+    out = {0, 255, 0}
+  elseif val > 0.25 and val <= 0.5 then
+    out = {255, 255, 0}
+  elseif val > 0.5 and val <= 0.75 then
+    out = {200, 190, 0}
+  elseif val > 0.75 and val <= 1 then
+    out = {255, 0, 0}
+  end return out
+end
+
 -- 🎃 Halloween Functions 🎃 --
 vars.not_always_do = false
 function is_always(t)
@@ -264,7 +277,7 @@ vars.btns.afk_ai = ui.add_button("AFK AI ("..ai_version_info..") [OFF]", functio
 		if ai_stus and type(ai_stus) == "table" then
           if vars.cam_focus then
             ws.CurrentCamera.CameraSubject = ai_stus.enm
-		  end ui.show_progress(5 / ai_stus.enm_distance, "Locked In: ["..ai_stus.enm.Name.."]", 0, {255, 255, 255})
+		  end ui.show_progress(5 / ai_stus.enm_distance, "Locked In: ["..ai_stus.enm.Name.."]", 0, color_based_on(5 / ai_stus.enm_distance))
 		end
 	  end if vars.rem_debris_enabled and ai.fix_lags and type(ai.fix_lags) == "function" then ai.fix_lags() end
 	end)) btn_newt(btn, "AFK AI ("..ai_version_info..") [ON]")
