@@ -264,13 +264,14 @@ vars.btns.afk_ai = ui.add_button("AFK AI ("..ai_version_info..") [OFF]", functio
 		if ai_stus and type(ai_stus) == "table" then
           if vars.cam_focus then
             ws.CurrentCamera.CameraSubject = ai_stus.enm
-		  end
+		  end ui.show_progress(5 / ai_stus.enm_distance, "Locked In: ["..ai_stus.enm.Name.."]", 0, {255, 255, 255})
 		end
 	  end if vars.rem_debris_enabled and ai.fix_lags and type(ai.fix_lags) == "function" then ai.fix_lags() end
 	end)) btn_newt(btn, "AFK AI ("..ai_version_info..") [ON]")
 	btn_newtc(btn, {0, 1, 0})
   else
 	exit_cnt("battle_ai")
+	ui.hide_progress()
 	ws.CurrentCamera.CameraSubject = plr.Character
     btn_newt(btn, "AFK AI ("..ai_version_info..") [OFF]")
 	btn_newtc(btn, {1, 1, 1})
