@@ -250,7 +250,10 @@ function module.main_init()
           _use_ability(behind_target, characters[selected_char][3], 35, skill_check[characters[selected_char][3]])
           _use_ability(behind_target, characters[selected_char][4], 35, skill_check[characters[selected_char][4]])
         end
-      end
+      end return {
+        enm = target, enm_distance = distance, enm_hrp = target_hrp,
+        own_hrp = hrp, own_hmoid = hmoid, own_animation = anim
+      }
     end
   end
   end
