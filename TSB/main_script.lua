@@ -579,25 +579,31 @@ end)
 vars.tp_waits_1 = false
 vars.tp_ignores = {plr.Name, "tsb_devs01", "Ignore"}
 vars.btns.friend_server = ui.add_button("Hop to Other User", function()
-  local btn = vars.btns.friend_server
+  local btn, f_rslt = vars.btns.friend_server, false
   if not vars.tp_waits then vars.tp_waits = true
     rd = dtb.read("Logs").Info
-	btn_newt(btn, "Searching...")
+	ui.ntfc("Searching...")
 	btn_newtc(btn, {1, 1, 0}) task.wait(0.75)
 	for nme, ifo in next, rd do
       if not table.find(vars.tp_ignores, nme) then
         local valid_t = math.floor(tick() - tonumber(ifo.Execute_At)) <= 3600
-		if valid_t then
-		  btn_newt(btn, "Found: "..nme)
+		if valid_t then f_rslt = true
+		  ui.ntfc("Teleporting to "..ifo.DisplayName)
 		  btn_newtc(btn, {1, 1, 1}) task.wait(0.75)
 		  tp_server(ifo.Server_Id:gsub(" ", "")) task.wait(0.75)
 		  if vars.tp_result == Enum.TeleportResult.GameEnded then
-            print(nme.." server has ended.")
+            ui.ntfc(ifo.DisplayName.." Server has Ended.")
 		  end
 		  break
+		else
+		  btn_newt(btn, "Ignore "..ifo.DisplayName)
+		  btn_newtc(btn, {1, 1, 0})
 		end
 	  end
 	end vars.tp_waits = false
+	if not f_rslt then
+      ui.ntfc("Not found anyone...")
+	end
   else
 	if not vars.tp_waits_1 then vars.tp_waits_1 = true
       btn_newt(btn, "Waiting...")
@@ -614,7 +620,7 @@ end)
 
 vars.btns.ps_server = ui.add_button("Hop to Private", function()
   local btn, csh = vars.btns.ps_server, reps.Ranked:FindFirstChild"CustomServerHandler"
-  if csh then local ars = {Action = "CreateServer", Tags = {}, FriendsOnly = false, IsListed = true, ServerName = plr.Name:sub(1, 2).."_"..tostring(math.floor(tick())).."_CSH"}
+  if csh then local ars = {Action = "CreateServer", Tags = {}, FriendsOnly = false, IsListed = true, ServerName = plr.Name:lower():sub(1, 2).."_server_"..tostring(math.floor(tick())):sub(4, #tostring(math.floor(tick()))), Password = "lvl9999"}
 	btn_newt(btn, "Created: "..ars.ServerName) task.wait(2.75)
 	csh:InvokeServer(ars)
   end
