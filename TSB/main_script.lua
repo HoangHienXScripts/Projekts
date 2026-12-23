@@ -51,7 +51,7 @@ rd = dtb.read("Logs")
 
 ui.create_assets({
   ["Appearance_Bgm"] = {
-    id = "https://raw.githubusercontent.com/HoangHienXScripts/Assets/refs/heads/main/Audios/Endfield_24.mp3",
+    id = "https://raw.githubusercontent.com/HoangHienXScripts/Assets/refs/heads/main/Audios/Arknights_OST.mp3",
 	type = "ado"
   }
 })
