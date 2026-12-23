@@ -710,3 +710,11 @@ tps.TeleportInitFailed:Connect(function(...) vars.tp_result = ({...})[2] end)
 is_new_user() ntfc("[TSB-Script v"..vars.version.." By HHxScripts]")
 ui.rcv_asset("ado", "Appearance_Bgm").Volume = 2
 ui.rcv_asset("ado", "Appearance_Bgm"):Play()
+
+-- Temporary things --
+for _, lbx in next, ui.scroll:GetChildren() do
+  if lbx and lbx:IsA("TextLabel") and lbx.BackgroundColor3 then
+    lbx.BackgroundColor3 = Color3.new(0, 1, 1)
+    lbx.TextColor3 = Color3.new(1, 1, 1)
+  end
+end
